@@ -41,6 +41,7 @@ jobs:
         run: |
           git config user.name "research-bot"
           git config user.email "research-bot@users.noreply.github.com"
+          mkdir -p data reports
           git add data reports tasks.json accounts.json
           if ! git diff --cached --quiet; then
             git commit -m "research: $(date -u +%F)"
