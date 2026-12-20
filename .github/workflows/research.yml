@@ -35,6 +35,10 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           FULL: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.full) }}
         run: |
+          # pauza pentru rularile automate (luni) pana la data de mai jos
+          if [ "${{ github.event_name }}" = "schedule" ] && [[ "$(date -u +%F)" < "2026-12-28" ]]; then
+            echo "Pauza: rularile automate reincep pe 2026-12-28"; exit 0
+          fi
           if [ "$FULL" = "true" ]; then python scripts/run.py --full; else python scripts/run.py; fi
       - name: Salveaza rezultatele in repo
         if: always()
