@@ -1,0 +1,4 @@
+{
+  "help": "Adauga task-uri cu status pending. Tipuri: research (accounts, limit, add_to_accounts), scrape_all, post_reel (video_url, caption). Dupa push, motorul le executa automat.",
+  "tasks": []
+}

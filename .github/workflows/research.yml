@@ -1,0 +1,49 @@
+name: research
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"   # luni 07:00 ora Romaniei (iarna)
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Scrape toate conturile din accounts.json"
+        type: boolean
+        default: true
+  push:
+    paths: ["tasks.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ruleaza motorul
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FULL: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.full) }}
+        run: |
+          if [ "$FULL" = "true" ]; then python scripts/run.py --full; else python scripts/run.py; fi
+      - name: Salveaza rezultatele in repo
+        if: always()
+        run: |
+          git config user.name "research-bot"
+          git config user.email "research-bot@users.noreply.github.com"
+          git add data reports tasks.json accounts.json
+          if ! git diff --cached --quiet; then
+            git commit -m "research: $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi
