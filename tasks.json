@@ -4,13 +4,16 @@
     {
       "id": "t1",
       "type": "research",
-      "status": "pending",
+      "status": "done",
       "accounts": [
         "alexhormozi",
         "codiesanchez"
       ],
       "limit": 25,
-      "note": "test: aceste 2 conturi au lipsit din prima rulare"
+      "note": "test: aceste 2 conturi au lipsit din prima rulare",
+      "started_at": "2026-12-20T23:39:15+00:00",
+      "result": "25 reels adaugate",
+      "finished_at": "2026-12-20T23:39:27+00:00"
     }
   ]
 }
