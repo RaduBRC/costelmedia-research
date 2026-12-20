@@ -66,6 +66,12 @@
       "group": "ro",
       "followers": "2.3K",
       "note": "agentie RO, talking head, 1K-3K views (exemplu de baseline slab)"
+    },
+    {
+      "handle": "costelmedia",
+      "group": "al-meu",
+      "followers": "30",
+      "note": "contul CostelMedia (al nostru), baza de comparatie"
     }
   ]
 }
