@@ -192,12 +192,14 @@ def build_report(accounts, reels):
         t = parse_ts(r.get("ts"))
         if t and (now - t).days > 90:
             continue
-        r = dict(r, _t=t)
+        if r["owner"] not in meta:  # ignora colaborari/postari ale altor conturi
+            continue
+        r = dict(r, _t=t, young=bool(t and (now - t).days < 3))
         by.setdefault(r["owner"], []).append(r)
 
     rows, scored = [], []
     for owner, rs in sorted(by.items()):
-        vs = [x["views"] for x in rs if x["views"] > 0 and not x["pinned"]] or [x["views"] for x in rs]
+        vs = [x["views"] for x in rs if x["views"] > 0 and not x["pinned"] and not x["young"]] or [x["views"] for x in rs]
         if not vs:
             continue
         med = statistics.median(vs) or 1
@@ -207,7 +209,7 @@ def build_report(accounts, reels):
         m = meta.get(owner, {})
         rows.append((owner, m.get("group", "-"), m.get("followers") or "?", len(rs), med, max(vs)))
 
-    elig = [x for x in scored if not x["pinned"] and x["med"] >= MIN_VIEWS]
+    elig = [x for x in scored if not x["pinned"] and not x["young"] and x["med"] >= MIN_VIEWS]  # reels < 3 zile nu sunt maturizate
     top = sorted([x for x in elig if x["views"] >= MIN_VIEWS], key=lambda x: -x["mult"])[:10]
     flop = sorted(elig, key=lambda x: x["mult"])[:5]
 
@@ -291,7 +293,7 @@ def run_tasks(scrape, accounts, reels):
                 if not handles:
                     raise RuntimeError("lista 'accounts' e goala")
                 n = ingest(scrape(handles, int(t.get("limit", LIMIT))), reels)
-                if t.get("add_to_accounts"):
+                if t.get("add_to_accounts", True):
                     known = {a["handle"].lower() for a in accounts}
                     for h in handles:
                         if h not in known:

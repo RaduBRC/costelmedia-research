@@ -1,4 +1,16 @@
 {
   "help": "Adauga task-uri cu status pending. Tipuri: research (accounts, limit, add_to_accounts), scrape_all, post_reel (video_url, caption). Dupa push, motorul le executa automat.",
-  "tasks": []
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "research",
+      "status": "pending",
+      "accounts": [
+        "alexhormozi",
+        "codiesanchez"
+      ],
+      "limit": 25,
+      "note": "test: aceste 2 conturi au lipsit din prima rulare"
+    }
+  ]
 }
