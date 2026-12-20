@@ -1,16 +1,71 @@
 {
   "updated": "2026-12-21",
   "accounts": [
-    {"handle": "alexhormozi", "group": "mari", "followers": null, "note": "brand personal, business, hook-uri"},
-    {"handle": "codysanchez", "group": "mari", "followers": null, "note": "brand personal, business"},
-    {"handle": "danielg", "group": "mari", "followers": "6.5M", "note": "sales trainer, clipuri de scena, text rosu pe ecran"},
-    {"handle": "_k.elsie", "group": "mid", "followers": "183K", "note": "agent imobiliar, brand personal local, CTA prin DM cu cuvant-cheie, giveaway-uri"},
-    {"handle": "kallawaymarketing", "group": "mid", "followers": "313K", "note": "storytelling, hook-uri, AI pentru content, fundal intunecat cu grafica animata"},
-    {"handle": "calebralston", "group": "mid", "followers": "239K", "note": "brand personal, reels 200K-557K"},
-    {"handle": "gannon.meyer", "group": "mid", "followers": "206K", "note": "automatizari si AI pentru marketing, editare creativa"},
-    {"handle": "creatorsergeant", "group": "mid", "followers": "122K", "note": "tutoriale editare, carusele, reels educative"},
-    {"handle": "bellucciproduction", "group": "mic", "followers": "26K", "note": "skit-uri cinematice, text mare, reels 100K-233K la cont mic"},
-    {"handle": "demetermedia.ro", "group": "ro", "followers": "13K", "note": "agentie Bucuresti, pozitionare premium, serie BTS 22K-30K views"},
-    {"handle": "doctortiktok.ro", "group": "ro", "followers": "2.3K", "note": "agentie RO, talking head, 1K-3K views (exemplu de baseline slab)"}
+    {
+      "handle": "alexhormozi",
+      "group": "mari",
+      "followers": null,
+      "note": "brand personal, business, hook-uri"
+    },
+    {
+      "handle": "codysanchez",
+      "group": "mari",
+      "followers": null,
+      "note": "brand personal, business"
+    },
+    {
+      "handle": "danielg",
+      "group": "mari",
+      "followers": "6.5M",
+      "note": "sales trainer, clipuri de scena, text rosu pe ecran"
+    },
+    {
+      "handle": "_k.elsie",
+      "group": "mid",
+      "followers": "183K",
+      "note": "agent imobiliar, brand personal local, CTA prin DM cu cuvant-cheie, giveaway-uri"
+    },
+    {
+      "handle": "kallawaymarketing",
+      "group": "mid",
+      "followers": "313K",
+      "note": "storytelling, hook-uri, AI pentru content, fundal intunecat cu grafica animata"
+    },
+    {
+      "handle": "calebralston",
+      "group": "mid",
+      "followers": "239K",
+      "note": "brand personal, reels 200K-557K"
+    },
+    {
+      "handle": "gannon.meyer",
+      "group": "mid",
+      "followers": "206K",
+      "note": "automatizari si AI pentru marketing, editare creativa"
+    },
+    {
+      "handle": "creatorsergeant",
+      "group": "mid",
+      "followers": "122K",
+      "note": "tutoriale editare, carusele, reels educative"
+    },
+    {
+      "handle": "bellucciproduction",
+      "group": "mic",
+      "followers": "26K",
+      "note": "skit-uri cinematice, text mare, reels 100K-233K la cont mic"
+    },
+    {
+      "handle": "demetermedia.ro",
+      "group": "ro",
+      "followers": "13K",
+      "note": "agentie Bucuresti, pozitionare premium, serie BTS 22K-30K views"
+    },
+    {
+      "handle": "doctortiktok.ro",
+      "group": "ro",
+      "followers": "2.3K",
+      "note": "agentie RO, talking head, 1K-3K views (exemplu de baseline slab)"
+    }
   ]
 }
